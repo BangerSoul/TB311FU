@@ -1,0 +1,19 @@
+# Nested LineageOS sub-repositories (managed & published independently)
+device/
+vendor/
+kernel/
+.repo/
+
+# Python bytecode and test caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Agent and system runtime transient directories
+.agents/
+.system_generated/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
