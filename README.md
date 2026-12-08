@@ -1,4 +1,4 @@
-# ArrowOS-TB311FU — Lenovo Tab (`TB311FU` / `poplar`) Bringup & Research Hub
+# TB311FU — Lenovo Tab (`TB311FU` / `poplar`) LineageOS 21.0 Bringup & Research Hub
 
 Project hub containing hardware reverse-engineering documentation, bootloader unlock tooling, brick recovery analysis, and end-to-end verification tests for the **Lenovo Tab (`TB311FU` / `poplar`)**.
 
@@ -16,7 +16,7 @@ Project hub containing hardware reverse-engineering documentation, bootloader un
 | **Display & Audio** | 10.1" 1920x1200 IPS LCD (60 Hz, PWM floor `>= 48`); dual stereo speakers (`aw883xx` Smart PA) |
 | **Kernel Baseline** | Linux `6.6.82` GKI 2.0 (`6.6.82-android15-8-g076ac12bde16-ab13715361-4k`, 4 KB pages) |
 | **Boot & Partitioning** | Android Boot Header v4 (`boot` 32 MiB, `init_boot` 8 MiB, `vendor_boot` 64 MiB w/ embedded recovery, `dtbo` 8 MiB); Virtual A/B with 54 physical eMMC partitions and 11.00 GiB (`11,811,160,064` B) dynamic `super` (14 EROFS logical partitions) |
-| **Stock ROM Baseline** | `TB311FU_ROW_OPEN_USER_M1457.5_W_ZUI_17.5.36.508_ST_261024` (Android 16 / SDK 36, SPL `2026-10-05`) |
+| **Stock ROM Baseline** | `ZUI 17.5.36.417` (`36.417.260709W`, `BP2A.250605.031.A3`, SPL `2025-09-05`; initial partition-layout research captured on `17.5.36.508`) |
 
 ---
 
@@ -77,10 +77,24 @@ repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
 
 source build/envsetup.sh
 lunch lineage_poplar-userdebug
+# Vanilla build:
 m bacon
+# Or with MindTheGapps 14 (`upsilon`) staged at vendor/gapps:
+WITH_GAPPS=true m bacon
 ```
 
-See [`local_manifests_poplar`](https://github.com/BangerSoul/local_manifests_poplar) and [`android_device_lenovo_poplar`](https://github.com/BangerSoul/android_device_lenovo_poplar) for inline kernel source vs. prebuilt GKI fallback instructions.
+See [`local_manifests_poplar`](https://github.com/BangerSoul/local_manifests_poplar) and [`android_device_lenovo_poplar`](https://github.com/BangerSoul/android_device_lenovo_poplar) for inline kernel source vs. prebuilt GKI fallback and MindTheGapps integration instructions.
+
+---
+
+## Maintainer & Credits
+
+- **Maintainer:** Azmathulla Shaik ([@BangerSoul](https://github.com/BangerSoul))
+- **Credits:**
+  - The LineageOS Project (`lineage-21.0`, `android_hardware_mediatek`, `android_device_mediatek_sepolicy_vndr`)
+  - The Android Open Source Project (AOSP) & Linux Kernel / Android Common Kernel (GKI 2.0) contributors
+  - Lenovo Group Limited & MediaTek Inc. (TB311FU stock firmware, HALs, and GPL kernel source)
+  - MindTheGapps (`vendor_gapps` `upsilon` for optional Android 14 GApps builds)
 
 ---
 
